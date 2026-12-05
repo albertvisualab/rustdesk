@@ -878,8 +878,7 @@ jobs:
             ./SignOutput/rustdesk-*.exe
 
   build-rustdesk-ios:
-    if: ${{ !inputs.only_albert_platforms }}
-    if: ${{ inputs.upload-artifact }}
+    if: ${{ !inputs.only_albert_platforms && (inputs.upload-artifact) }}
     name: build rustdesk ios ipa
     runs-on: ${{ matrix.job.os }}
     needs: [generate-bridge]
@@ -2555,8 +2554,7 @@ jobs:
   # the drm backend and libdrmtap, off until allow-drm-capture is on.
   # Built only when uploading (nightly, tags), as build-rustdesk-linux builds aarch64.
   build-rustdesk-linux-riscv64:
-    if: ${{ !inputs.only_albert_platforms }}
-    if: ${{ inputs.upload-artifact }}
+    if: ${{ !inputs.only_albert_platforms && (inputs.upload-artifact) }}
     needs: [generate-bridge]
     name: build rustdesk linux riscv64
     runs-on: ubuntu-24.04
@@ -2847,8 +2845,7 @@ jobs:
           path: ${{ env.DEB }}
 
   build-rustdesk-linux-sciter:
-    if: ${{ !inputs.only_albert_platforms }}
-    if: ${{ inputs.upload-artifact }}
+    if: ${{ !inputs.only_albert_platforms && (inputs.upload-artifact) }}
     needs: [validate-update-metadata-keys]
     runs-on: ${{ matrix.job.on }}
     name: build-rustdesk-linux-sciter ${{ matrix.job.target }}
@@ -3119,11 +3116,10 @@ jobs:
           path: rustdesk-${{ env.VERSION }}-${{ matrix.job.arch }}-sciter.deb
 
   build-appimage:
-    if: ${{ !inputs.only_albert_platforms }}
     name: Build appimage ${{ matrix.job.target }}
     needs: [build-rustdesk-linux]
     runs-on: ubuntu-22.04
-    if: ${{ inputs.upload-artifact }}
+    if: ${{ !inputs.only_albert_platforms && (inputs.upload-artifact) }}
     strategy:
       fail-fast: false
       matrix:
@@ -3178,13 +3174,12 @@ jobs:
             ./appimage/rustdesk-${{ env.VERSION }}-*.AppImage
 
   build-flatpak:
-    if: ${{ !inputs.only_albert_platforms }}
     name: Build flatpak ${{ matrix.job.target }}${{ matrix.job.suffix }}
     needs:
       - build-rustdesk-linux
       - build-rustdesk-linux-sciter
     runs-on: ${{ matrix.job.on }}
-    if: ${{ inputs.upload-artifact }}
+    if: ${{ !inputs.only_albert_platforms && (inputs.upload-artifact) }}
     strategy:
       fail-fast: false
       matrix:
@@ -3270,8 +3265,7 @@ jobs:
             flatpak/rustdesk-${{ env.VERSION }}-${{ matrix.job.arch }}${{ matrix.job.suffix }}.flatpak
 
   build-rustdesk-web:
-    if: ${{ !inputs.only_albert_platforms }}
-    if: False
+    if: ${{ !inputs.only_albert_platforms && (False) }}
     needs: [validate-update-metadata-keys]
     name: build-rustdesk-web
     runs-on: ubuntu-22.04
