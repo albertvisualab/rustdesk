@@ -1,0 +1,21 @@
+name: Build Custom RustDesk (alberthub.stream)
+
+on:
+  workflow_dispatch:
+    inputs:
+      variant:
+        description: "Variant a compilar"
+        type: choice
+        required: true
+        default: "clients-sense-updates"
+        options:
+          - "clients-sense-updates"
+          - "albert-amb-avis-updates"
+
+jobs:
+  build:
+    uses: ./.github/workflows/flutter-build.yml
+    with:
+      upload-artifact: false
+      only_albert_platforms: true
+      disable_updates: ${{ inputs.variant == 'clients-sense-updates' }}
