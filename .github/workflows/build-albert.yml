@@ -12,6 +12,9 @@ on:
           - "clients-sense-updates"
           - "albert-amb-avis-updates"
 
+permissions:
+  contents: write
+
 jobs:
   build:
     uses: ./.github/workflows/flutter-build.yml
